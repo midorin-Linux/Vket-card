@@ -8,11 +8,11 @@
 }
 
 :root {
-  --bg: #0b0d10;
-  --surface: #161a20;
-  --text: #f5f7fa; /* 対 --bg 約18:1 */
-  --muted: #c3cad5; /* 対 --surface 約10:1 */
-  --accent: #ff6b7a; /* 対 --bg 約7:1 */
+  /* wayokan.com の .dark と同じ色相(約107)。角は丸めない(--radius: 0) */
+  --bg: oklch(15.3% 0.006 107.1);
+  --text: oklch(98.8% 0.003 106.5);
+  --muted: oklch(82% 0.02 106.9);
+  --line: oklch(98.8% 0.003 106.5 / 0.55);
   color-scheme: dark;
 }
 
@@ -23,11 +23,11 @@ body {
   min-height: 100dvh;
   background: var(--bg);
   color: var(--text);
-  font: 1rem/1.6 'Inter Variable', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, system-ui, sans-serif;
+  font: 1rem/1.6 'Inter Variable', 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic', Meiryo, system-ui, sans-serif; /* wayokan.com と同じ Inter Variable */
 }
 
 a { color: inherit; }
-a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
 main {
   position: relative; display: flex; flex-direction: column; justify-content: flex-end;
@@ -37,7 +37,7 @@ main {
 /* 背景は全面。下側だけ暗くして文字の可読性を確保する */
 .bg { position: fixed; inset: 0; z-index: -1; }
 .bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
-.bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 12%, rgb(11 13 16 / 0.55) 42%, rgb(11 13 16 / 0.9) 68%); }
+.bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 12%, oklch(15.3% 0.006 107.1 / 0.55) 42%, oklch(15.3% 0.006 107.1 / 0.9) 68%); }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

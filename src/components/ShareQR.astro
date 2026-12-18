@@ -7,6 +7,6 @@ const svg = await QRCode.toString(profile.site, { type: 'svg', margin: 2, errorC
 ---
 <div class="qr" role="img" aria-label={`${profile.site} のQRコード`} set:html={svg} />
 <style>
-  .qr { align-self: center; width: 12.5rem; margin-top: 1.5rem; background: #fff; border-radius: 1rem; overflow: hidden; line-height: 0; }
+  .qr { align-self: center; width: 12.5rem; margin-top: 1.5rem; background: #fff; line-height: 0; }
   .qr :global(svg) { width: 100%; height: auto; display: block; }
 </style>

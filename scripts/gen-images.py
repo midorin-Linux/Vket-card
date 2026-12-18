@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 root = Path(__file__).resolve().parent.parent
 FONT = sys.argv[1] if len(sys.argv) > 1 else 'C:/Windows/Fonts/NotoSansJP-VF.ttf'
 NAME, TAGLINE = 'やぁーさ', '学生趣味開発者 / 境目無き知性'  # profile.ts と揃える
-BG = (11, 13, 16)
+BG = (18, 18, 16)
 
 src = Image.open(root / 'src/assets/VRChat_2026-12-18_23-23-47.624_2160x3840.png').convert('RGB')
 # 顔まわりの正方形クロップ(元画像 2160x3840 前提)
@@ -32,16 +32,16 @@ for y in range(og.height):
     gd.line((0, y, og.width, y), fill=int(230 * max(0, (y - 200) / (og.height - 200))))
 og = Image.composite(Image.new('RGB', og.size, BG), og, grad)
 d = ImageDraw.Draw(og)
-big, small = ImageFont.truetype(FONT, 120), ImageFont.truetype(FONT, 36)
-for f, name in ((big, 'Bold'), (small, 'Regular')):
-    try: f.set_variation_by_name(name)
+def font(size):
+    f = ImageFont.truetype(FONT, size)
+    try: f.set_variation_by_name('Regular')
     except Exception: pass
-size = 36
-while d.textlength(TAGLINE, font=small) > 1000 and size > 16:  # 収まるまで縮小
+    return f
+
+big, size = font(96), 36
+while d.textlength(TAGLINE, font=font(size)) > 1000 - 64 and size > 16:  # 収まるまで縮小
     size -= 2
-    small = ImageFont.truetype(FONT, size)
-    try: small.set_variation_by_name('Regular')
-    except Exception: pass
-d.text((60, 400), NAME, font=big, fill=(245, 247, 250))
-d.text((64, 548), TAGLINE, font=small, fill=(195, 202, 213))
+d.text((64, 405), NAME, font=big, fill=(250, 249, 245))
+d.line((64, 580, 112, 580), fill=(200, 200, 195), width=2)
+d.text((128, 556), TAGLINE, font=font(size), fill=(225, 224, 218))
 og.save(root / 'public/og.png', optimize=True)
