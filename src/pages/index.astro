@@ -1,16 +1,48 @@
 ---
----
+import { Picture } from 'astro:assets';
+import '../styles/global.css';
+import background from '../assets/VRChat_2026-12-18_23-23-47.624_2160x3840.png';
+import { profile } from '../data/profile';
+import ProfileCard from '../components/ProfileCard.astro';
+import ShareQR from '../components/ShareQR.astro';
+import WakeLock from '../components/WakeLock.astro';
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+const title = `${profile.name} | 名刺`;
+const ogImage = new URL('/og.png', profile.site).href;
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={profile.tagline} />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="canonical" href={profile.site} />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.tagline} />
+    <meta property="og:url" content={profile.site} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={profile.tagline} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <Picture src={background} alt="" width={1080} formats={['avif']} fallbackFormat="webp" loading="eager" decoding="async" />
+    </div>
+    <main>
+      <ProfileCard />
+      <ShareQR />
+    </main>
+    <WakeLock />
+    <script is:inline>"serviceWorker" in navigator && navigator.serviceWorker.register("/sw.js");</script>
+  </body>
 </html>

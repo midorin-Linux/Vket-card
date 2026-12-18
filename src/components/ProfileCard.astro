@@ -1,0 +1,14 @@
+---
+import { profile } from '../data/profile';
+import LinkList from './LinkList.astro';
+---
+<section>
+  <h1>{profile.name}</h1>
+  <p class="tagline">{profile.tagline}</p>
+  <LinkList />
+</section>
+<style>
+  section { display: grid; gap: 0.5rem; justify-items: start; }
+  h1 { margin: 0; font-size: 3rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.01em; text-shadow: 0 1px 6px rgb(0 0 0 / 0.6); }
+  .tagline { margin: 0 0 0.5rem; color: var(--text); text-shadow: 0 1px 4px rgb(0 0 0 / 0.7); }
+</style>

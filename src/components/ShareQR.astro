@@ -1,0 +1,12 @@
+---
+import QRCode from 'qrcode';
+import { profile } from '../data/profile';
+
+// ビルド時にSVG生成(実行時の生成なし)。margin:2 は規格(4)より狭いクワイエットゾーン。見た目優先、読み取りに問題が出たら増やす。
+const svg = await QRCode.toString(profile.site, { type: 'svg', margin: 2, errorCorrectionLevel: 'M' });
+---
+<div class="qr" role="img" aria-label={`${profile.site} のQRコード`} set:html={svg} />
+<style>
+  .qr { align-self: center; width: 12.5rem; margin-top: 1.5rem; background: #fff; border-radius: 1rem; overflow: hidden; line-height: 0; }
+  .qr :global(svg) { width: 100%; height: auto; display: block; }
+</style>

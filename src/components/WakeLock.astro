@@ -1,0 +1,16 @@
+<script>
+  // 非対応端末では何もしない
+  if ('wakeLock' in navigator) {
+    let lock: WakeLockSentinel | undefined;
+    const acquire = async () => {
+      if (lock && !lock.released) return;
+      try {
+        lock = await navigator.wakeLock.request('screen');
+      } catch {}
+    };
+    void acquire();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') void acquire();
+    });
+  }
+</script>
